@@ -42,3 +42,14 @@ def add_user(conn, name, email, role='member'):
 def get_user(conn, user_id):
     row = conn.execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone()
     return dict(row) if row else None
+
+
+def add_project(conn, key, name, description=''):
+    cur = conn.execute("INSERT INTO projects (key, name, description, created_at) VALUES (?, ?, ?, ?)",
+                       (key, name, description, _now()))
+    conn.commit()
+    return cur.lastrowid
+
+
+def list_projects(conn):
+    return [dict(r) for r in conn.execute("SELECT * FROM projects ORDER BY name")]
