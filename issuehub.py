@@ -1,0 +1,44 @@
+import sqlite3
+import os
+import datetime
+
+STATUSES = ['open', 'in_progress', 'review', 'done', 'closed']
+PRIORITIES = ['low', 'medium', 'high', 'urgent']
+
+
+def _migrations_dir():
+    here = os.path.dirname(os.path.abspath(__file__))
+    for cand in (os.path.join(here, 'db', 'migrations'),
+                 os.path.join(here, '..', 'db', 'migrations')):
+        if os.path.isdir(cand):
+            return cand
+    return os.path.join(here, 'db', 'migrations')
+
+
+def connect(path=':memory:'):
+    conn = sqlite3.connect(path)
+    conn.row_factory = sqlite3.Row
+    conn.execute('PRAGMA foreign_keys = ON')
+    mdir = _migrations_dir()
+    for name in sorted(os.listdir(mdir)):
+        if name.endswith('.sql'):
+            with open(os.path.join(mdir, name)) as fh:
+                conn.executescript(fh.read())
+    conn.commit()
+    return conn
+
+
+def _now():
+    return datetime.datetime(2015, 6, 1, 12, 0, 0).isoformat(' ')
+
+
+def add_user(conn, name, email, role='member'):
+    cur = conn.execute("INSERT INTO users (name, email, role) VALUES (?, ?, ?)",
+                       (name, email, role))
+    conn.commit()
+    return cur.lastrowid
+
+
+def get_user(conn, user_id):
+    row = conn.execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone()
+    return dict(row) if row else None
