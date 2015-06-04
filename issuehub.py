@@ -53,3 +53,16 @@ def add_project(conn, key, name, description=''):
 
 def list_projects(conn):
     return [dict(r) for r in conn.execute("SELECT * FROM projects ORDER BY name")]
+
+
+def add_member(conn, project_id, user_id, role='developer'):
+    conn.execute("INSERT OR REPLACE INTO project_members (project_id, user_id, role) VALUES (?, ?, ?)",
+                 (project_id, user_id, role))
+    conn.commit()
+
+
+def project_members(conn, project_id):
+    rows = conn.execute(
+        "SELECT u.*, pm.role AS project_role FROM project_members pm "
+        "JOIN users u ON u.id = pm.user_id WHERE pm.project_id = ? ORDER BY u.name", (project_id,))
+    return [dict(r) for r in rows]
