@@ -66,3 +66,19 @@ def project_members(conn, project_id):
         "SELECT u.*, pm.role AS project_role FROM project_members pm "
         "JOIN users u ON u.id = pm.user_id WHERE pm.project_id = ? ORDER BY u.name", (project_id,))
     return [dict(r) for r in rows]
+
+
+def add_milestone(conn, project_id, title, due_on=None):
+    cur = conn.execute("INSERT INTO milestones (project_id, title, due_on) VALUES (?, ?, ?)",
+                       (project_id, title, due_on))
+    conn.commit()
+    return cur.lastrowid
+
+
+def milestone_progress(conn, milestone_id):
+    row = conn.execute(
+        "SELECT COUNT(*) AS total, SUM(CASE WHEN status IN ('done','closed') THEN 1 ELSE 0 END) AS done "
+        "FROM issues WHERE milestone_id = ?", (milestone_id,)).fetchone()
+    total = row['total'] or 0
+    done = row['done'] or 0
+    return {'total': total, 'done': done, 'pct': (round(done * 100.0 / total) if total else 0)}
