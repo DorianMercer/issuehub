@@ -96,3 +96,8 @@ def create_issue(conn, project_id, title, body='', reporter_id=None,
         (project_id, number, title, body, priority, reporter_id, assignee_id, milestone_id, _now(), _now()))
     conn.commit()
     return cur.lastrowid
+
+
+def get_issue(conn, issue_id):
+    row = conn.execute("SELECT * FROM issues WHERE id = ?", (issue_id,)).fetchone()
+    return dict(row) if row else None
