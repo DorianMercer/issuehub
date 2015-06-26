@@ -82,3 +82,36 @@ def milestone_progress(conn, milestone_id):
     total = row['total'] or 0
     done = row['done'] or 0
     return {'total': total, 'done': done, 'pct': (round(done * 100.0 / total) if total else 0)}
+
+
+def create_issue(conn, project_id, title, body='', reporter_id=None,
+                 priority='medium', assignee_id=None, milestone_id=None):
+    row = conn.execute("SELECT COALESCE(MAX(number), 0) AS m FROM issues WHERE project_id = ?",
+                       (project_id,)).fetchone()
+    number = row['m'] + 1
+    cur = conn.execute(
+        "INSERT INTO issues (project_id, number, title, body, status, priority, reporter_id, "
+        "assignee_id, milestone_id, created_at, updated_at) "
+        "VALUES (?, ?, ?, ?, 'open', ?, ?, ?, ?, ?, ?)",
+        (project_id, number, title, body, priority, reporter_id, assignee_id, milestone_id, _now(), _now()))
+    conn.commit()
+    return cur.lastrowid
+
+
+def get_issue(conn, issue_id):
+    row = conn.execute("SELECT * FROM issues WHERE id = ?", (issue_id,)).fetchone()
+    return dict(row) if row else None
+
+
+def list_issues(conn, project_id, status=None, assignee_id=None):
+    sql = ("SELECT i.*, u.name AS assignee FROM issues i "
+           "LEFT JOIN users u ON u.id = i.assignee_id WHERE i.project_id = ?")
+    params = [project_id]
+    if status:
+        sql += " AND i.status = ?"
+        params.append(status)
+    if assignee_id:
+        sql += " AND i.assignee_id = ?"
+        params.append(assignee_id)
+    sql += " ORDER BY i.number DESC"
+    return [dict(r) for r in conn.execute(sql, params)]
