@@ -101,3 +101,17 @@ def create_issue(conn, project_id, title, body='', reporter_id=None,
 def get_issue(conn, issue_id):
     row = conn.execute("SELECT * FROM issues WHERE id = ?", (issue_id,)).fetchone()
     return dict(row) if row else None
+
+
+def list_issues(conn, project_id, status=None, assignee_id=None):
+    sql = ("SELECT i.*, u.name AS assignee FROM issues i "
+           "LEFT JOIN users u ON u.id = i.assignee_id WHERE i.project_id = ?")
+    params = [project_id]
+    if status:
+        sql += " AND i.status = ?"
+        params.append(status)
+    if assignee_id:
+        sql += " AND i.assignee_id = ?"
+        params.append(assignee_id)
+    sql += " ORDER BY i.number DESC"
+    return [dict(r) for r in conn.execute(sql, params)]
