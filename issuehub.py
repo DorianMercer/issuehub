@@ -115,3 +115,23 @@ def list_issues(conn, project_id, status=None, assignee_id=None):
         params.append(assignee_id)
     sql += " ORDER BY i.number DESC"
     return [dict(r) for r in conn.execute(sql, params)]
+
+
+def add_label(conn, project_id, name, color='#888888'):
+    cur = conn.execute("INSERT INTO labels (project_id, name, color) VALUES (?, ?, ?)",
+                       (project_id, name, color))
+    conn.commit()
+    return cur.lastrowid
+
+
+def label_issue(conn, issue_id, label_id):
+    conn.execute("INSERT OR IGNORE INTO issue_labels (issue_id, label_id) VALUES (?, ?)",
+                 (issue_id, label_id))
+    conn.commit()
+
+
+def issue_labels(conn, issue_id):
+    rows = conn.execute(
+        "SELECT l.* FROM issue_labels il JOIN labels l ON l.id = il.label_id WHERE il.issue_id = ?",
+        (issue_id,))
+    return [dict(r) for r in rows]

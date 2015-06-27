@@ -22,4 +22,6 @@ i2 = issuehub.create_issue(conn, proj, 'Add dark mode', reporter_id=bob, priorit
 check(issuehub.get_issue(conn, i1)['number'] == 1, 'first issue number')
 check(issuehub.get_issue(conn, i2)['number'] == 2, 'second issue number')
 check(len(issuehub.list_issues(conn, proj)) == 2, 'list issues')
+issuehub.label_issue(conn, i1, bug)
+check(len(issuehub.issue_labels(conn, i1)) == 1, 'issue has a label')
 print("all tests passed")
