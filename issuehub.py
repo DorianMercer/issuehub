@@ -135,3 +135,15 @@ def issue_labels(conn, issue_id):
         "SELECT l.* FROM issue_labels il JOIN labels l ON l.id = il.label_id WHERE il.issue_id = ?",
         (issue_id,))
     return [dict(r) for r in rows]
+
+
+def update_status(conn, issue_id, status):
+    if status not in STATUSES:
+        raise ValueError("invalid status")
+    conn.execute("UPDATE issues SET status = ?, updated_at = ? WHERE id = ?", (status, _now(), issue_id))
+    conn.commit()
+
+
+def assign(conn, issue_id, user_id):
+    conn.execute("UPDATE issues SET assignee_id = ?, updated_at = ? WHERE id = ?", (user_id, _now(), issue_id))
+    conn.commit()
