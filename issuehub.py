@@ -147,3 +147,17 @@ def update_status(conn, issue_id, status):
 def assign(conn, issue_id, user_id):
     conn.execute("UPDATE issues SET assignee_id = ?, updated_at = ? WHERE id = ?", (user_id, _now(), issue_id))
     conn.commit()
+
+
+def add_comment(conn, issue_id, author_id, body):
+    cur = conn.execute("INSERT INTO comments (issue_id, author_id, body, created_at) VALUES (?, ?, ?, ?)",
+                       (issue_id, author_id, body, _now()))
+    conn.commit()
+    return cur.lastrowid
+
+
+def comments_for(conn, issue_id):
+    rows = conn.execute(
+        "SELECT c.*, u.name AS author FROM comments c LEFT JOIN users u ON u.id = c.author_id "
+        "WHERE c.issue_id = ? ORDER BY c.id", (issue_id,))
+    return [dict(r) for r in rows]
