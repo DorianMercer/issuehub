@@ -161,3 +161,14 @@ def comments_for(conn, issue_id):
         "SELECT c.*, u.name AS author FROM comments c LEFT JOIN users u ON u.id = c.author_id "
         "WHERE c.issue_id = ? ORDER BY c.id", (issue_id,))
     return [dict(r) for r in rows]
+
+
+def add_attachment(conn, issue_id, filename, size):
+    cur = conn.execute("INSERT INTO attachments (issue_id, filename, size) VALUES (?, ?, ?)",
+                       (issue_id, filename, size))
+    conn.commit()
+    return cur.lastrowid
+
+
+def attachments_for(conn, issue_id):
+    return [dict(r) for r in conn.execute("SELECT * FROM attachments WHERE issue_id = ?", (issue_id,))]

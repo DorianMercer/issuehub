@@ -1,0 +1,6 @@
+CREATE TABLE attachments (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  issue_id INTEGER NOT NULL REFERENCES issues(id),
+  filename TEXT NOT NULL,
+  size INTEGER NOT NULL
+);
