@@ -172,3 +172,14 @@ def add_attachment(conn, issue_id, filename, size):
 
 def attachments_for(conn, issue_id):
     return [dict(r) for r in conn.execute("SELECT * FROM attachments WHERE issue_id = ?", (issue_id,))]
+
+
+def watch(conn, issue_id, user_id):
+    conn.execute("INSERT OR IGNORE INTO watchers (issue_id, user_id) VALUES (?, ?)", (issue_id, user_id))
+    conn.commit()
+
+
+def watchers_for(conn, issue_id):
+    rows = conn.execute(
+        "SELECT u.* FROM watchers w JOIN users u ON u.id = w.user_id WHERE w.issue_id = ?", (issue_id,))
+    return [dict(r) for r in rows]
