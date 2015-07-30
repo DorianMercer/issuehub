@@ -183,3 +183,16 @@ def watchers_for(conn, issue_id):
     rows = conn.execute(
         "SELECT u.* FROM watchers w JOIN users u ON u.id = w.user_id WHERE w.issue_id = ?", (issue_id,))
     return [dict(r) for r in rows]
+
+
+def log_event(conn, issue_id, actor_id, kind, detail=''):
+    conn.execute("INSERT INTO events (issue_id, actor_id, kind, detail, at) VALUES (?, ?, ?, ?, ?)",
+                 (issue_id, actor_id, kind, detail, _now()))
+    conn.commit()
+
+
+def recent_events(conn, limit=20):
+    rows = conn.execute(
+        "SELECT e.*, u.name AS actor FROM events e LEFT JOIN users u ON u.id = e.actor_id "
+        "ORDER BY e.id DESC LIMIT ?", (limit,))
+    return [dict(r) for r in rows]
