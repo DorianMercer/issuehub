@@ -203,3 +203,11 @@ def board(conn, project_id):
     for status in ['open', 'in_progress', 'review', 'done']:
         cols[status] = list_issues(conn, project_id, status=status)
     return cols
+
+
+def search_issues(conn, project_id, query):
+    like = '%' + query + '%'
+    rows = conn.execute(
+        "SELECT * FROM issues WHERE project_id = ? AND (title LIKE ? OR body LIKE ?) ORDER BY number DESC",
+        (project_id, like, like))
+    return [dict(r) for r in rows]
