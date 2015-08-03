@@ -196,3 +196,10 @@ def recent_events(conn, limit=20):
         "SELECT e.*, u.name AS actor FROM events e LEFT JOIN users u ON u.id = e.actor_id "
         "ORDER BY e.id DESC LIMIT ?", (limit,))
     return [dict(r) for r in rows]
+
+
+def board(conn, project_id):
+    cols = {}
+    for status in ['open', 'in_progress', 'review', 'done']:
+        cols[status] = list_issues(conn, project_id, status=status)
+    return cols
