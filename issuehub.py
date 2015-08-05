@@ -211,3 +211,15 @@ def search_issues(conn, project_id, query):
         "SELECT * FROM issues WHERE project_id = ? AND (title LIKE ? OR body LIKE ?) ORDER BY number DESC",
         (project_id, like, like))
     return [dict(r) for r in rows]
+
+
+def stats(conn, project_id):
+    def one(sql, params=()):
+        return conn.execute(sql, params).fetchone()[0]
+    return {
+        'total': one("SELECT COUNT(*) FROM issues WHERE project_id = ?", (project_id,)),
+        'open': one("SELECT COUNT(*) FROM issues WHERE project_id = ? AND status NOT IN ('done','closed')", (project_id,)),
+        'in_progress': one("SELECT COUNT(*) FROM issues WHERE project_id = ? AND status = 'in_progress'", (project_id,)),
+        'done': one("SELECT COUNT(*) FROM issues WHERE project_id = ? AND status IN ('done','closed')", (project_id,)),
+        'urgent': one("SELECT COUNT(*) FROM issues WHERE project_id = ? AND priority = 'urgent' AND status NOT IN ('done','closed')", (project_id,)),
+    }
