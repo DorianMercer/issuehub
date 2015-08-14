@@ -223,3 +223,16 @@ def stats(conn, project_id):
         'done': one("SELECT COUNT(*) FROM issues WHERE project_id = ? AND status IN ('done','closed')", (project_id,)),
         'urgent': one("SELECT COUNT(*) FROM issues WHERE project_id = ? AND priority = 'urgent' AND status NOT IN ('done','closed')", (project_id,)),
     }
+
+
+def notify(conn, user_id, issue_id, message):
+    cur = conn.execute(
+        "INSERT INTO notifications (user_id, issue_id, message, read, created_at) VALUES (?, ?, ?, 0, ?)",
+        (user_id, issue_id, message, _now()))
+    conn.commit()
+    return cur.lastrowid
+
+
+def user_notifications(conn, user_id):
+    return [dict(r) for r in conn.execute(
+        "SELECT * FROM notifications WHERE user_id = ? ORDER BY id DESC", (user_id,))]
