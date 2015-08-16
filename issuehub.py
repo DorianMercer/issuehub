@@ -236,3 +236,16 @@ def notify(conn, user_id, issue_id, message):
 def user_notifications(conn, user_id):
     return [dict(r) for r in conn.execute(
         "SELECT * FROM notifications WHERE user_id = ? ORDER BY id DESC", (user_id,))]
+
+
+def link_issues(conn, issue_id, target_id, kind='relates_to'):
+    conn.execute("INSERT OR IGNORE INTO issue_links (issue_id, target_id, kind) VALUES (?, ?, ?)",
+                 (issue_id, target_id, kind))
+    conn.commit()
+
+
+def links_for(conn, issue_id):
+    rows = conn.execute(
+        "SELECT il.kind, i.id, i.number, i.title FROM issue_links il "
+        "JOIN issues i ON i.id = il.target_id WHERE il.issue_id = ?", (issue_id,))
+    return [dict(r) for r in rows]
