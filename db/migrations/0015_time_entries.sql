@@ -1,0 +1,7 @@
+CREATE TABLE time_entries (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  issue_id INTEGER NOT NULL REFERENCES issues(id),
+  user_id INTEGER NOT NULL REFERENCES users(id),
+  minutes INTEGER NOT NULL,
+  logged_at TEXT NOT NULL
+);
