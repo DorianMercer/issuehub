@@ -249,3 +249,14 @@ def links_for(conn, issue_id):
         "SELECT il.kind, i.id, i.number, i.title FROM issue_links il "
         "JOIN issues i ON i.id = il.target_id WHERE il.issue_id = ?", (issue_id,))
     return [dict(r) for r in rows]
+
+
+def log_time(conn, issue_id, user_id, minutes):
+    conn.execute("INSERT INTO time_entries (issue_id, user_id, minutes, logged_at) VALUES (?, ?, ?, ?)",
+                 (issue_id, user_id, minutes, _now()))
+    conn.commit()
+
+
+def time_for(conn, issue_id):
+    return conn.execute("SELECT COALESCE(SUM(minutes), 0) AS m FROM time_entries WHERE issue_id = ?",
+                        (issue_id,)).fetchone()['m']
