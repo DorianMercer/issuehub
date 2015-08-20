@@ -260,3 +260,15 @@ def log_time(conn, issue_id, user_id, minutes):
 def time_for(conn, issue_id):
     return conn.execute("SELECT COALESCE(SUM(minutes), 0) AS m FROM time_entries WHERE issue_id = ?",
                         (issue_id,)).fetchone()['m']
+
+
+def save_view(conn, project_id, name, filter_json):
+    cur = conn.execute("INSERT INTO saved_views (project_id, name, filter_json, created_at) VALUES (?, ?, ?, ?)",
+                       (project_id, name, filter_json, _now()))
+    conn.commit()
+    return cur.lastrowid
+
+
+def list_views(conn, project_id):
+    return [dict(r) for r in conn.execute(
+        "SELECT * FROM saved_views WHERE project_id = ? ORDER BY name", (project_id,))]
