@@ -1,0 +1,62 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", Roboto, Arial, sans-serif; background: #eef1f6; color: #1f2733; }
+a { color: inherit; text-decoration: none; }
+.layout { display: flex; min-height: 100vh; }
+.sidebar { width: 210px; background: #1b2a4a; color: #c3cee0; padding: 18px 0; }
+.sidebar .brand { font-weight: 800; font-size: 18px; color: #fff; padding: 0 20px 16px; }
+.sidebar a { display: block; padding: 10px 20px; font-size: 14px; color: #aab7cd; }
+.sidebar a.active, .sidebar a:hover { background: #243a63; color: #fff; border-left: 3px solid #4f8cff; }
+.main { flex: 1; }
+.topbar { background: #fff; border-bottom: 1px solid #e2e7ef; padding: 13px 26px; display: flex; align-items: center; justify-content: space-between; }
+.topbar .crumb { font-weight: 600; }
+.topbar .me { display: flex; align-items: center; gap: 10px; }
+.content { padding: 24px 26px; }
+h1 { font-size: 21px; margin: 0 0 18px; }
+.kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-bottom: 22px; }
+.kpi { background: #fff; border-radius: 11px; padding: 16px 18px; box-shadow: 0 1px 4px rgba(20,40,80,.06); }
+.kpi .label { color: #7c879a; font-size: 13px; }
+.kpi .value { font-size: 28px; font-weight: 800; margin-top: 3px; }
+.kpi .value.bad { color: #d64545; } .kpi .value.warn { color: #d9822b; } .kpi .value.good { color: #2f9e62; }
+.panel { background: #fff; border-radius: 11px; box-shadow: 0 1px 4px rgba(20,40,80,.06); margin-bottom: 20px; }
+.panel h2 { font-size: 14px; margin: 0; padding: 14px 18px; border-bottom: 1px solid #eef1f6; }
+.panel .body { padding: 14px 18px; }
+.cols { display: grid; grid-template-columns: 2fr 1fr; gap: 15px; }
+table.data { width: 100%; border-collapse: collapse; }
+table.data th, table.data td { text-align: left; padding: 10px 18px; border-bottom: 1px solid #eef1f6; font-size: 14px; }
+table.data th { color: #7c879a; font-size: 12px; text-transform: uppercase; letter-spacing: .4px; }
+table.data tr:last-child td { border-bottom: 0; }
+.badge { display: inline-block; padding: 2px 9px; border-radius: 11px; font-size: 12px; font-weight: 600; }
+.s-open { background: #eef2f7; color: #5a6678; } .s-in_progress { background: #e7f0ff; color: #2d6cdf; }
+.s-review { background: #f3e9fb; color: #8e44ad; } .s-done { background: #e4f6ec; color: #2f9e62; } .s-closed { background: #eef1f6; color: #97a1b2; }
+.p-low { color: #6e7787; } .p-medium { color: #2d6cdf; } .p-high { color: #d9822b; } .p-urgent { color: #d64545; }
+.pdot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+.pdot.low { background: #aab2c0; } .pdot.medium { background: #4f8cff; } .pdot.high { background: #d9822b; } .pdot.urgent { background: #d64545; }
+.lbl { display: inline-block; padding: 1px 8px; border-radius: 9px; font-size: 11px; color: #fff; margin: 1px 2px; }
+.avatar { width: 26px; height: 26px; border-radius: 50%; background: #4f8cff; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; }
+.with-avatar { display: flex; align-items: center; gap: 8px; }
+/* kanban */
+.board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; align-items: start; }
+.column { background: #f1f4f9; border-radius: 11px; padding: 10px; }
+.column h3 { margin: 4px 6px 10px; font-size: 13px; color: #5a6678; text-transform: uppercase; letter-spacing: .4px; display: flex; justify-content: space-between; }
+.column h3 .count { background: #dfe5ee; color: #5a6678; border-radius: 9px; padding: 0 7px; font-size: 12px; }
+.card { background: #fff; border-radius: 9px; padding: 11px 12px; margin-bottom: 9px; box-shadow: 0 1px 3px rgba(20,40,80,.08); }
+.card .num { color: #9aa3b2; font-size: 12px; }
+.card .ttl { font-size: 14px; margin: 3px 0 8px; }
+.card .meta { display: flex; align-items: center; justify-content: space-between; }
+.card .labels { margin-bottom: 8px; }
+/* issue detail */
+.issue-head { display: flex; align-items: flex-start; justify-content: space-between; }
+.issue-head .ttl { font-size: 22px; font-weight: 700; }
+.issue-head .num { color: #9aa3b2; }
+.comment { display: flex; gap: 12px; margin-bottom: 16px; }
+.comment .bubble { background: #f6f8fb; border: 1px solid #eef1f6; border-radius: 10px; padding: 10px 14px; flex: 1; }
+.comment .who { font-weight: 600; font-size: 13px; margin-bottom: 3px; }
+.sidebox { font-size: 13px; }
+.sidebox .row { padding: 9px 0; border-bottom: 1px solid #eef1f6; }
+.sidebox .k { color: #7c879a; }
+.progress { background: #eef1f6; border-radius: 8px; height: 14px; overflow: hidden; }
+.progress .fill { height: 100%; background: #2f9e62; }
+.ms-row { display: flex; align-items: center; gap: 14px; margin: 12px 0; }
+.ms-row .nm { width: 150px; font-weight: 600; }
+.ms-row .progress { flex: 1; } .ms-row .pct { width: 50px; text-align: right; color: #5a6678; }
+.muted { color: #97a1b2; } .right { text-align: right; }
