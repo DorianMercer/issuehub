@@ -272,3 +272,11 @@ def save_view(conn, project_id, name, filter_json):
 def list_views(conn, project_id):
     return [dict(r) for r in conn.execute(
         "SELECT * FROM saved_views WHERE project_id = ? ORDER BY name", (project_id,))]
+
+
+def burndown(conn, milestone_id):
+    rows = conn.execute(
+        "SELECT substr(updated_at, 1, 10) AS day, COUNT(*) AS closed FROM issues "
+        "WHERE milestone_id = ? AND status IN ('done', 'closed') GROUP BY day ORDER BY day",
+        (milestone_id,))
+    return [dict(r) for r in rows]
