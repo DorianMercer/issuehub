@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Board</h1>
+<div class="board">
+{% for status in ['open','in_progress','review','done'] %}
+<div class="column"><h3>{{ status.replace('_',' ') }} <span class="count">{{ cols[status]|length }}</span></h3>
+{% for i in cols[status] %}
+<div class="card"><div class="num">WEB-{{ i.number }}</div><div class="ttl">{{ i.title }}</div>
+<div class="meta"><span><span class="pdot {{ i.priority }}"></span>{{ i.priority }}</span>
+<span class="avatar">{{ (i.assignee or '?')[0] }}</span></div></div>
+{% endfor %}</div>
+{% endfor %}
+</div>
+{% endblock %}
