@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Dashboard</h1>
+<div class="kpi-grid">
+<div class="kpi"><div class="label">Open</div><div class="value">{{ stats.open }}</div></div>
+<div class="kpi"><div class="label">In progress</div><div class="value warn">{{ stats.in_progress }}</div></div>
+<div class="kpi"><div class="label">Done</div><div class="value good">{{ stats.done }}</div></div>
+<div class="kpi"><div class="label">Urgent</div><div class="value bad">{{ stats.urgent }}</div></div>
+</div>
+<div class="panel"><h2>Recent activity</h2><table class="data">
+{% for e in events %}<tr><td>{{ e.actor }}</td><td>{{ e.kind }}</td><td class="muted">{{ e.detail }}</td></tr>{% endfor %}
+</table></div>
+{% endblock %}
