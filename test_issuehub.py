@@ -1,4 +1,4 @@
-import issuehub
+from lib import issuehub
 
 
 def check(cond, msg):

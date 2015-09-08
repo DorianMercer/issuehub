@@ -1,5 +1,5 @@
 from flask import Flask, render_template, request
-import issuehub
+from lib import issuehub
 
 app = Flask(__name__)
 DB = 'instance/issuehub.db'
