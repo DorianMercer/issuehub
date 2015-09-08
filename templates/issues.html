@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Issues</h1>
+<div class="panel"><table class="data">
+<tr><th>#</th><th>Title</th><th>Priority</th><th>Status</th><th>Assignee</th></tr>
+{% for i in issues %}<tr><td>WEB-{{ i.number }}</td><td><a href="/issues/{{ i.id }}">{{ i.title }}</a></td>
+<td class="p-{{ i.priority }}"><span class="pdot {{ i.priority }}"></span>{{ i.priority }}</td>
+<td><span class="badge s-{{ i.status }}">{{ i.status.replace('_',' ') }}</span></td>
+<td>{{ i.assignee or '-' }}</td></tr>{% endfor %}
+</table></div>
+{% endblock %}
