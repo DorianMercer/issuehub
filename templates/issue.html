@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="issue-head"><div><span class="num">WEB-{{ issue.number }}</span>
+<div class="ttl">{{ issue.title }}</div></div>
+<span class="badge s-{{ issue.status }}">{{ issue.status.replace('_',' ') }}</span></div>
+<div class="cols" style="margin-top:18px;">
+<div>
+<div class="panel"><div class="body">{{ issue.body }}</div></div>
+<div class="panel"><h2>Comments</h2><div class="body">
+{% for c in comments %}<div class="comment"><span class="avatar">{{ (c.author or '?')[0] }}</span>
+<div class="bubble"><div class="who">{{ c.author }}</div>{{ c.body }}</div></div>{% endfor %}
+</div></div>
+</div>
+<div class="panel"><div class="body sidebox">
+<div class="row"><span class="k">Priority</span> <span class="p-{{ issue.priority }}">{{ issue.priority }}</span></div>
+<div class="row"><span class="k">Labels</span> {% for l in labels %}<span class="lbl" style="background:{{ l.color }}">{{ l.name }}</span>{% endfor %}</div>
+<div class="row"><span class="k">Watchers</span> {{ watchers|length }}</div>
+</div></div>
+</div>
+{% endblock %}
