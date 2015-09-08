@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Milestones</h1>
+<div class="panel"><div class="body">
+{% for m in milestones %}
+<div class="ms-row"><div class="nm">{{ m.title }}</div>
+<div class="progress"><div class="fill" style="width:{{ m.progress.pct }}%"></div></div>
+<div class="pct">{{ m.progress.pct }}%</div></div>
+{% endfor %}
+</div></div>
+{% endblock %}
