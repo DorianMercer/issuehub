@@ -22,3 +22,18 @@ migrations (`db/migrations/`). The data layer in `lib/issuehub.py` uses stdlib
 ## Docs
 `docs/architecture.md`, `docs/schema.md`, `docs/migrations.md`, `docs/spec.md`,
 `docs/testing.md`, `docs/api.md` and the ADR in `docs/decisions/`.
+
+
+## Screenshots
+
+| Dashboard | Kanban board |
+|-----------|--------------|
+| ![Dashboard](docs/screenshots/dashboard.png) | ![Board](docs/screenshots/board.png) |
+
+| Issue list | Issue detail |
+|------------|--------------|
+| ![Issues](docs/screenshots/issues.png) | ![Issue](docs/screenshots/issue.png) |
+
+| Milestones | Database schema (14 tables) |
+|------------|------------------------------|
+| ![Milestones](docs/screenshots/milestones.png) | ![ER diagram](docs/screenshots/er-diagram.png) |
